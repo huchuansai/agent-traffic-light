@@ -39,3 +39,11 @@ These are acceptance scenarios, not a claim that all hosts have been tested. Exe
 - The CLI selected the shared `.agents/skills/agent-traffic-light` directory for Codex, Cursor, and Antigravity, plus a CodeBuddy symlink. Installed instructions and platform reference matched the source byte for byte.
 - The original Codex convention has been used locally; the generalized instructions received a scenario review. No separate end-to-end client run is claimed for Codex CLI, Antigravity, Cursor, WorkBuddy, CodeBuddy, or Claude. WorkBuddy import is documented and the ZIP layout is checked, but an actual WorkBuddy import has not been performed.
 - The release packaging script was run twice locally: both archives were identical and their ZIP integrity checks passed. GitHub Actions run #1 also completed successfully, and the published asset reports the same SHA-256: `efab59e845b2205e9b4df6c45ce3035723bf53bf618bd697a04d71d56a485a8f`.
+
+## Documentation refresh — 2026-12-10
+
+- English and Chinese README pages and example guides were added or expanded; 44 local Markdown file/image references resolved successfully.
+- Four SVG illustrations parsed successfully and were visually inspected together in local Google Chrome; text and shapes were readable without overflow.
+- The public GitHub repository and published release were captured as real browser screenshots. Image provenance is recorded in `docs/images/README.md`.
+- Both updated README pages, their tables, and the language navigation loaded on GitHub. The local browser could not load GitHub image resources, including avatars and the committed illustrations, so online image loading is not marked as verified. Local illustration rendering was verified separately.
+- These documentation checks do not add any new client runtime verification claim.
