@@ -44,7 +44,15 @@ Read the current contribution policy before submitting. Use one concise entry po
 
 Publishing this package does not migrate existing local installations, alter global rules, or grant any new conversation-management permissions. Users choose installation scope and activation rules in their own host.
 
-## Publication status — 2026-12-10
+## Current release — v1.1.0, 2026-12-10
+
+The default homepage is Chinese, with English in `README_EN.md`. Both languages include a complete copy-to-agent installation prompt and a dedicated installation guide. The default active marker is blue 🔄, with green reserved for completion.
+
+[v1.1.0](https://github.com/huchuansai/agent-traffic-light/releases/tag/v1.1.0) is published as Latest with the skill ZIP and checksum. [Packaging run #2](https://github.com/huchuansai/agent-traffic-light/actions/runs/48547192872) succeeded; the published SHA-256 is `c114973eef3384129481c3237c9ec25442aa7b3076700bfaca909db1c492b8e8`.
+
+GitHub's Public badge, Chinese homepage, bidirectional language links, installation copy controls, Chinese About description, and agent-related topics were checked through the author's Chrome session. Public-source installation of v1.1.0 was verified separately. No new third-party catalog acceptance is claimed.
+
+## Initial v1.0.0 publication — 2026-12-10
 
 | Channel | Observed result |
 | --- | --- |

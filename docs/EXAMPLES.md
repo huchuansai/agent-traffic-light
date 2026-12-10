@@ -163,7 +163,7 @@ This verifies the installation path. It does not establish that each client was 
 
 ### 3. Publishing a downloadable skill package
 
-**Observed result:** the public repository, v1.0.0 release, import ZIP, and SHA-256 file are available. [The packaging workflow](https://github.com/huchuansai/agent-traffic-light/actions/runs/48541737902) completed successfully, and the published ZIP digest matched the local package.
+**Observed result:** the public repository, v1.1.0 release, import ZIP, and SHA-256 file are available. [The packaging workflow](https://github.com/huchuansai/agent-traffic-light/actions/runs/48547192872) completed successfully, and the published ZIP digest matched the local package.
 
 ![Actual public repository screenshot, with the Public badge visible](images/github-public.jpg)
 

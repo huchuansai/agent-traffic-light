@@ -159,6 +159,8 @@ v1.1.0 的执行中图标统一为 🔄。升级时会识别 v1.0.0 的旧执行
 <details>
 <summary>展开查看真实公开仓库和发布结果</summary>
 
+![真实中文首页：整段复制给 Agent 的安装提示和复制按钮](docs/images/agent-install-entry.jpg)
+
 ![公开仓库截图，可见 Public 标识](docs/images/github-public.jpg)
 
 ![真实 Release 页面和技能包下载](docs/images/github-release.jpg)

@@ -164,6 +164,8 @@ v1.1.0 standardizes the active icon to 🔄. It recognizes the v1.0.0 active pre
 <details>
 <summary>View real public repository and release captures</summary>
 
+![Actual Chinese homepage showing the copy-to-agent installation prompt](docs/images/agent-install-entry.jpg)
+
 ![Actual public repository screenshot with Public badge](docs/images/github-public.jpg)
 
 ![Actual GitHub Release and downloadable skill package](docs/images/github-release.jpg)
