@@ -24,6 +24,6 @@ Claude Code, Copilot, OpenCode, and other compliant hosts can read the same inst
 
 ## Examples
 
-- Native rename succeeds: update `[12🟡] Fix startup` to `[12🧩] Fix startup`; continue the edit without repeating the same label in chat.
-- No rename tool: say once, in the user's language, “This session does not expose title updates; I will show status in the conversation.” Then use `[01🟡] Fix startup` as the status line.
+- Native rename succeeds: update `[12🟡] Example task` to `[12🔄] Example task`; continue the edit without repeating the same label in chat.
+- No rename tool: say once, in the user's language, “This session does not expose title updates; I will show status in the conversation.” Then use `[01🟡] Example task` as the status line.
 - Native rename fails: report the failure briefly once and continue with the same number on a status line. Do not claim that the sidebar changed.

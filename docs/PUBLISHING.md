@@ -4,7 +4,7 @@
 
 The canonical repository is `huchuansai/agent-traffic-light`. Publish the standard skill under `skills/agent-traffic-light/`. Keep the skill metadata version and Git tag aligned.
 
-For v1.0.0, distribute an import ZIP containing only:
+Distribute an import ZIP containing only:
 
 ```text
 agent-traffic-light/
@@ -18,7 +18,7 @@ Create the ZIP from the committed skill directory, attach it to the GitHub Relea
 The maintainer's packaging script requires Python 3.8+ and Git; these are not skill runtime dependencies:
 
 ```sh
-python3 scripts/package_release.py --tag v1.0.0
+python3 scripts/package_release.py --tag v1.1.0
 ```
 
 The script reads the tagged Git files and fixes ZIP metadata so repeated builds produce the same bytes in the same Python/zlib environment. To upload without a local GitHub API connection, first create a release draft for that tag, then manually run **Actions → Package release** with the tag. The workflow uploads only the import ZIP and checksum to that existing release. Review the files and publish the draft.

@@ -1,151 +1,178 @@
-# Agent Traffic Light
+<div align="center">
+  <img src="docs/images/logo.svg" width="80" alt="Agent Traffic Light 标志" />
+  <h1>Agent Traffic Light</h1>
+  <p><strong>让智能体任务的状态，一眼可见。</strong></p>
+  <p>🟡 正在思考中 · 🔄 正在执行中 · 🔴 正在等待中 · ✅ 已完成</p>
+  <p><strong>简体中文</strong> | <a href="README_EN.md">English</a></p>
+  <p><a href="https://github.com/huchuansai/agent-traffic-light/releases/latest">v1.1.0 稳定版</a> · <a href="LICENSE">MIT 开源</a> · 标准 Agent Skills · 技能无运行时依赖</p>
+  <p><a href="#安装与启用">安装与启用</a> | <a href="#状态与效果">状态与效果</a> | <a href="#主要功能">主要功能</a> | <a href="#平台支持">平台支持</a> | <a href="docs/EXAMPLES.zh-CN.md">用例指南</a></p>
+</div>
 
-[简体中文](README.zh-CN.md) · [Examples & real results](docs/EXAMPLES.md) · [Skill instructions](skills/agent-traffic-light/SKILL.md) · [MIT](LICENSE)
+![四种状态：黄色圆点思考、蓝色循环箭头执行、红色圆点等待、绿色对勾完成](docs/images/states-zh-CN.svg)
 
-![Four status symbols: yellow circle for thinking, red circle for waiting, green puzzle piece for active work, and green check box for completion](docs/images/states-en.svg)
+这是一个**公开、开源、跨智能体的任务状态技能**。支持 Codex、Antigravity、Cursor、WorkBuddy 等能加载标准 `SKILL.md` 的宿主。有标题工具时同步原生标题，否则在对话中显示状态行。
 
-A **public, open-source** Agent Skill for numbered task titles and visible lifecycle status. [Browse the repository](https://github.com/huchuansai/agent-traffic-light) or [download the import package](https://github.com/huchuansai/agent-traffic-light/releases/latest).
+## 安装与启用
 
-## What each light means
+### 方式一：整段复制给 Agent（推荐）
 
-| Symbol | Shape | State | Meaning | Status display example |
-| --- | --- | --- | --- | --- |
-| 🟡 | Yellow circle | `thinking` | Reading, investigating, or planning before execution. | `[42🟡] Thinking...` |
-| 🔴 | Red circle | `waiting` | Paused for required input, approval, an explicit pause, or an unblock. | `[42🔴] Waiting...` |
-| 🧩 | Green puzzle piece | `active` | Carrying out authorized edits or substantive actions. | `[42🧩] Running...` |
-| ✅ | Green rounded box with a check | `completed` | The requested outcome is delivered and appropriately checked, or the user explicitly marks it done. | `[42✅] Completed` |
-
-These are the actual default emoji. Their appearance varies with the operating system and font; the state illustrations use simplified vector shapes. Users can change the icons without changing the four state meanings.
-
-The four status labels look like this:
+**复制下面整段提示词，直接发给你正在使用的智能体。** 安装、检查和当前会话启用可一次说明清楚：
 
 ```text
-[42🟡] Thinking...
-[42🧩] Running...
-[42🔴] Waiting...
-[42✅] Completed
+请帮我安装并启用 Agent Traffic Light：
+https://github.com/huchuansai/agent-traffic-light
+
+先阅读仓库 README.md 和 docs/INSTALL_AGENT.md。
+识别我当前使用的智能体，优先使用已有的兼容 Node.js 和 Skills CLI，
+只为当前智能体安装 agent-traffic-light，默认使用用户级范围。
+没有兼容运行环境时，按指南使用标准技能目录或正式 Release 导入包，
+不要为安装这个 Markdown 技能强行升级系统 Node.js。
+保留其他技能、账户设置、聊天记录、全局规则以及已有任务编号，
+不要强制退出或重启客户端。
+安装后核对技能名称、版本和实际安装路径，读取 SKILL.md，
+在当前会话启用，并告诉我使用的是原生标题还是对话状态行。
+若必须由我手动导入，请只说明那个必要步骤，不要声称已经安装成功。
 ```
 
-These are explanatory state labels; real conversations keep their original task titles. `42` is an example, not a required starting number. Keep the same conversation number while its status changes. Customize icons, resume completed tasks, or explicitly renumber a supported task list.
+详细流程见 **[Agent 安装指南](docs/INSTALL_AGENT.md)**。该指南同时覆盖已有本地目录、CLI 安装、无 Node.js 的目录安装和 WorkBuddy 导入。
 
-![Lifecycle illustration: thinking leads to active work and completion; a required decision can pause active work and return to it after confirmation](docs/images/lifecycle-en.svg)
+### 方式二：自己运行安装命令
 
-Waiting is an optional branch, not a required stage. A long-running tool can stay active. A failed check does not become completed automatically.
-
-## Install
-
-With Node.js **22.20 or later**, run the [Skills CLI](https://github.com/vercel-labs/skills):
+已有 Node.js **22.20+** 时，使用 [Skills CLI](https://github.com/vercel-labs/skills)：
 
 ```sh
 npx skills add huchuansai/agent-traffic-light --skill agent-traffic-light
 ```
 
-Choose your agent and project/global scope in the installer. To target common agents directly:
+按提示选择宿主和安装范围。下面以 Codex 用户级安装为例；Cursor、Antigravity、CodeBuddy 对应把 `codex` 换成 `cursor`、`antigravity`、`codebuddy`：
 
 ```sh
-npx skills add huchuansai/agent-traffic-light --skill agent-traffic-light -a codex cursor antigravity
+npx skills add huchuansai/agent-traffic-light --skill agent-traffic-light -g -a codex -y
 ```
 
-Add `-g` for a user-wide installation. The skill itself is Markdown and has no Node.js, Python, plugin, account, or network dependency at runtime.
+不加 `-g` 时默认安装到项目范围。技能本身只是 Markdown，使用时不需要 Node.js、Python、额外插件、账号或联网。
 
-For WorkBuddy, import the **`agent-traffic-light-v1.0.0.zip` skill package** from [Releases](https://github.com/huchuansai/agent-traffic-light/releases) through its Skills → Add/Import interface. The package contains `agent-traffic-light/SKILL.md` and its reference. Use your client version's documented importer; CodeBuddy also documents `.codebuddy/skills/` for project skills.
+### 方式三：下载技能包导入
 
-Manual installation: copy `skills/agent-traffic-light/` to your host's documented skills directory. Do not copy the old `codex-traffic-light` alongside it if both would manage the same conversation; enable one status manager.
+在 [Releases](https://github.com/huchuansai/agent-traffic-light/releases/latest) 的 Assets 中下载 **`agent-traffic-light-v1.1.0.zip`**，通过客户端的技能导入入口安装。WorkBuddy 使用其「技能 → 添加/导入」入口，具体菜单以版本为准。
 
-## Use
+请选择命名为 `agent-traffic-light-v*.zip` 的**技能包**，不要把 GitHub 自动生成的整个源码 ZIP 当成技能包。包内包含 `SKILL.md`、平台参考和 MIT 许可。
 
-After installation, paste this into a conversation in a project with a README:
+### 安装后，复制这句开始使用
 
 ```text
-Enable agent-traffic-light for this conversation.
-Review this project's README and propose three useful improvements.
-Wait for my confirmation before editing files.
+在当前会话启用 agent-traffic-light，保留已有编号和任务标题，
+按实际进展切换 🟡 思考、🔄 执行、🔴 等待、✅ 完成。
 ```
 
-Expected effect: 🟡 while reviewing, then 🔴 when the proposal is ready and the agent needs your confirmation. Your existing conversation number and title are preserved. If no title exists, the agent derives a short title from the task.
-
-Then reply:
+希望新会话也采用时，可以自行把下面一句加入宿主的持久指令或始终应用规则：
 
 ```text
-Confirmed. Apply the proposed improvements, check the changed links,
-and tell me what changed.
+每个任务开始及生命周期切换时，应用已安装的 agent-traffic-light 技能，
+并与任务专用技能同时使用。
 ```
 
-Expected effect: 🧩 before the first edit, then ✅ after delivery and the relevant checks. With a native title tool, the title changes; otherwise the same prefix appears in the conversation as a status line.
+## 状态与效果
 
-For more copyable prompts, before/after displays, WorkBuddy import steps, and observed outcomes, read the **[examples & real results guide](docs/EXAMPLES.md)**.
+| 符号 | 形状与颜色 | 状态 | 何时使用 |
+| --- | --- | --- | --- |
+| 🟡 | 黄色实心圆点 | 正在思考中 `thinking` | 阅读、理解、分析和规划。 |
+| 🔄 | 蓝色循环箭头 | 正在执行中 `active` | 开始执行已授权的修改或实质性操作。 |
+| 🔴 | 红色实心圆点 | 正在等待中 `waiting` | 因必要输入、确认、明确暂停或实际阻碍而停止推进。 |
+| ✅ | 绿色方框对勾 | 已完成 `completed` | 交付请求结果并完成相应检查，或用户明确要求标记完成。 |
 
-Then continue normal work. Examples:
+状态说明的展示形式：
 
-- “Wait for my approval.” → 🔴
-- “Continue editing.” → 🧩
-- “Mark this task done.” → ✅
-- “Use 🚧 instead of 🧩 for active work.” → custom icon
-- “Renumber the managed tasks in this project from 01.” → bulk renumbering, if the host can list and rename those tasks
+```text
+[42🟡] 正在思考中
+[42🔄] 正在执行中
+[42🔴] 正在等待中
+[42✅] 已完成
+```
 
-For consistent activation in new conversations, add the following sentence to your host's persistent instructions or always-applied rule:
+这里是状态说明文案，真实任务保留原有标题，例如 `[42🔄] 项目文档更新`；`42` 只是示例编号。**蓝色表示正在处理，绿色只用于完成。** Emoji 的具体字形随宿主字体变化。
 
-> Apply the installed agent-traffic-light skill at the start of each task and at lifecycle boundaries, alongside task-specific skills.
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/active-running.gif" alt="蓝色循环箭头旋转的执行中动效示意" /><p><strong>执行中动效示意</strong>：用于文档展示。标题中的 🔄 是静态字符，不依赖后台高频改名。</p></td>
+    <td width="50%"><img src="docs/images/lifecycle-zh-CN.svg" alt="思考、执行、等待、完成的切换流程" /><p><strong>按实际进展切换</strong>：等待是可选分支，收到必要输入后继续执行。</p></td>
+  </tr>
+</table>
 
-Installing a skill does not make it an always-running plugin. Each host decides when to load skills. No installer in this repository rewrites your global rules or other skills.
+## 主要功能
 
-## Real screenshots and observed results
+- **四种状态**：把理解任务、执行操作、等待输入和完成交付区分开。
+- **稳定编号**：状态切换、完成后追问时保留当前会话编号；支持用户指定编号。
+- **跨平台展示**：发现可用的原生标题工具时使用；没有时使用对话状态行。
+- **用户控制**：支持明确暂停、继续、标记完成和自定义图标。
+- **按范围重新编号**：宿主能列出并改名时，只调整用户指定范围内的受管任务。
+- **轻量安装**：标准技能目录、Skills CLI 和导入 ZIP 共用同一份技能正文。
 
-The repository is public and v1.0.0 has a downloadable skill ZIP. These are actual GitHub page captures from 2026-12-10. The status cards above are illustrations; client behavior is documented separately in the [worked examples](docs/EXAMPLES.md#observed-use-cases).
+## 三个直接可用的例子
+
+| 你发给 Agent 的话 | 预期变化 |
+| --- | --- |
+| 「分析我提供的内容，给出结论，不修改文件。」 | 🟡 分析 → ✅ 交付结论。 |
+| 「先给实施计划，等我确认后再修改。」 | 🟡 规划 → 🔴 等待；确认后 🔄 执行 → ✅ 交付。 |
+| 「把我提供的会议纪要整理成行动清单，保存到指定文件。」 | 🟡 理解材料 → 🔄 整理与保存 → ✅ 交付文件。 |
+
+完整可复制提示词、界面前后效果与真实操作记录见 **[用例与真实结果](docs/EXAMPLES.zh-CN.md)**。
+
+## 平台支持
+
+| 宿主 | 推荐安装方式 | 可见效果 |
+| --- | --- | --- |
+| Codex | Skills CLI 或标准技能目录 | 有标题工具时更新任务标题，否则显示状态行。 |
+| Antigravity | Skills CLI、`.agents/skills` 或 `~/.gemini/config/skills` | 使用当前会话实际提供的标题能力，否则显示状态行。 |
+| Cursor | Skills CLI 或宿主技能入口 | 有标题能力时使用，否则显示状态行。 |
+| WorkBuddy | 正式 Release 技能包导入 | 有标题能力时使用，否则显示状态行。 |
+| CodeBuddy | Skills CLI、导入或 `.codebuddy/skills` | 有标题能力时使用，否则显示状态行。 |
+| 其他 Agent Skills 宿主 | 导入或复制同一技能目录 | 遵循相同规则，使用宿主实际提供的展示能力。 |
+
+安装成功不代表宿主一定提供原生标题工具；实际完成的验证范围见 [验证记录](docs/VALIDATION.md)。
+
+## 更新与卸载
+
+通过 Skills CLI 用户级安装时：
+
+```sh
+npx skills update agent-traffic-light -g
+npx skills remove agent-traffic-light -g -a codex -y
+```
+
+卸载命令中的宿主名称应与安装时一致；项目级安装去掉 `-g`。手动导入的技能通过同一客户端的技能管理入口更新或移除。
+
+v1.1.0 的执行中图标统一为 🔄。升级时会识别 v1.0.0 的旧执行标记，保留编号与标题。用户明确配置过的自定义图标仍以用户选择为准。
+
+## 常见问题
+
+**为什么安装后没自动显示？** 安装与加载由宿主管理。通过宿主支持的方式重新加载技能或新建会话，再明确说一次「启用 agent-traffic-light」。
+
+**它能让所有客户端的侧栏标题都变吗？** 原生改名需要宿主暴露标题工具；没有时显示对话状态行，不修改聊天数据库。
+
+**编号是不是跨设备、跨智能体全局唯一？** 只在可观察的任务列表范围内编号；无法读取任务列表时，编号仅在当前会话内有效。
+
+**工具还在运行，要不要显示红灯？** 不需要；只有确实暂停推进时才使用等待状态。检查失败且仍有必需工作时，也不能直接标为完成。
+
+## 真实截图
 
 <details>
-<summary>View the public repository and published download screenshots</summary>
+<summary>展开查看真实公开仓库和发布结果</summary>
 
-**Public source repository** — the `Public` badge is visible.
+![公开仓库截图，可见 Public 标识](docs/images/github-public.jpg)
 
-![Actual GitHub screenshot showing the repository's Public badge and source files](docs/images/github-public.jpg)
+![真实 Release 页面和技能包下载](docs/images/github-release.jpg)
 
-**Published release** — v1.0.0, the import ZIP, and its checksum file.
-
-![Actual GitHub release screenshot showing the skill ZIP and checksum download](docs/images/github-release.jpg)
-
-[Image sources and capture notes](docs/images/README.md)
+截图与说明插图的来源见 [图片说明](docs/images/README.md)。
 
 </details>
 
-## Compatibility
+## 文档与开源
 
-| Host | Standard skill installation | Status display |
-| --- | --- | --- |
-| Codex | Skills CLI or host skills directory | Native task title when a title tool is exposed; otherwise a status line |
-| Antigravity | Skills CLI; `.agents/skills/` or `~/.gemini/config/skills/` | Native title only if the session exposes a rename tool; otherwise a status line |
-| Cursor | Skills CLI or documented Skills installation | Available title tool, otherwise a status line |
-| WorkBuddy | Local skill package import | Available title tool, otherwise a status line |
-| CodeBuddy | Skills import or `.codebuddy/skills/` | Available title tool, otherwise a status line |
-| Other Agent Skills hosts | Import/copy the same skill folder | Available title command/tool, otherwise a status line |
+- [English README](README_EN.md)
+- [Agent 安装指南](docs/INSTALL_AGENT.md)
+- [用例与真实结果](docs/EXAMPLES.zh-CN.md)
+- [验证记录](docs/VALIDATION.md) · [发布与目录收录](docs/PUBLISHING.md)
+- [技能正文](skills/agent-traffic-light/SKILL.md) · [MIT License](LICENSE)
 
-**Portable instructions do not create a universal sidebar API.** The skill never edits chat databases or installs UI patches. Where task lists are unavailable, numbering is local to the conversation; there is no claim of cross-device or cross-agent global uniqueness.
-
-The package format and installation paths are checked against the sources below. That is not an end-to-end test in every listed client. See [validation cases](docs/VALIDATION.md) for behavior to check in your host.
-
-## Repository layout
-
-```text
-skills/agent-traffic-light/
-  SKILL.md                 # The portable skill
-  references/platforms.md  # Read only for host-specific guidance
-docs/                      # Worked examples, images, validation, and publishing notes
-```
-
-This is a generalization of the author's locally used `codex-traffic-light` convention. It preserves the four states and stable numbered prefixes while separating host capabilities from lifecycle behavior. The legacy local installation is not modified by this repository.
-
-## Distribution and contribution
-
-The public GitHub repository is the source of truth. The Skills CLI installs directly from it. [skills.sh tracks skills through installation telemetry](https://skills.sh/docs/faq); publishing a repository is not proof of an accepted catalog submission. Other curated lists have their own review criteria. See [publishing notes](docs/PUBLISHING.md).
-
-Report host-specific behavior with the client/version, available title tool (if any), expected result, and observed result. Do not include chat contents, tokens, or private database dumps. Keep platform adapters optional and use supported interfaces.
-
-## Sources
-
-- [Agent Skills specification](https://agentskills.io/specification)
-- [Skills CLI and supported agents](https://github.com/vercel-labs/skills)
-- [Antigravity skills](https://antigravity.google/docs/skills/)
-- [Cursor skills](https://cursor.com/docs/context/skills)
-- [WorkBuddy Skills import](https://www.workbuddy.ai/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills)
-- [CodeBuddy Skills](https://www.codebuddy.ai/docs/ide/Features/Skills)
-- [Codex skills](https://developers.openai.com/codex/skills)
+首页组织、双语切换与「整段复制给 Agent 安装」入口参考了 [Agy Powertools](https://github.com/WhiteBr1ck/agy-powertools)；本项目的状态规则与图示为独立实现。格式遵循 [Agent Skills 规范](https://agentskills.io/specification)，分发使用 [Skills CLI](https://github.com/vercel-labs/skills)。

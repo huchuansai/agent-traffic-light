@@ -47,3 +47,11 @@ These are acceptance scenarios, not a claim that all hosts have been tested. Exe
 - The public GitHub repository and published release were captured as real browser screenshots. Image provenance is recorded in `docs/images/README.md`.
 - Both updated README pages, their tables, and the language navigation loaded on GitHub. The local browser could not load GitHub image resources, including avatars and the committed illustrations, so online image loading is not marked as verified. Local illustration rendering was verified separately.
 - These documentation checks do not add any new client runtime verification claim.
+
+## v1.1.0 checks — 2026-12-10
+
+- The default README is Chinese; English is in `README_EN.md`, with a compatibility link from the previous `README.zh-CN.md` path.
+- Skills CLI 1.10.1 found and installed version 1.1.0 from the local source in an isolated project for Codex, Cursor, Antigravity, and CodeBuddy. Installed `SKILL.md` files matched the source; the platform reference and license were present.
+- The no-Node folder route was exercised by copying the standard skill folder into an isolated destination and checking its contents. This is a folder-installation check, not a host runtime/import check.
+- Default active markers are 🔄, with the old marker retained only as an explicit upgrade-recognition rule. Five SVGs and the 40-frame blue running GIF were checked in local Chrome; no text overflow was observed.
+- Agent installation instructions distinguish installed files, loaded skills, and actual title/status display. WorkBuddy native import and user-wide installations were not performed on the author's real client profiles during these checks.
