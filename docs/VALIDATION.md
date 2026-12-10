@@ -58,3 +58,10 @@ These are acceptance scenarios, not a claim that all hosts have been tested. Exe
 - Public-source installation from GitHub also succeeded for the same four CLI targets, and the installed v1.1.0 instructions matched the source byte for byte.
 - GitHub's `tree/main` page displayed the Chinese README, the copyable installation prompt, and native copy controls. English navigation loaded `README_EN.md`; its Chinese link returned to `README.md`. The repository remained Public, with a Chinese About description and agent-related topics.
 - [Package release run #2](https://github.com/huchuansai/agent-traffic-light/actions/runs/48547192872) succeeded. v1.1.0 was published as Latest with a ZIP and checksum; the published digest matched the local archive: `c114973eef3384129481c3237c9ec25442aa7b3076700bfaca909db1c492b8e8`.
+
+## v1.2.0 checks — 2026-12-10
+
+- Thinking and execution intentionally share 🟡; waiting stays 🔴 and completion stays ✅. The skill retains separate logical phases and skips a title write when a thinking-to-execution transition leaves its visible title unchanged.
+- Skills CLI 1.10.1 installed the v1.2.0 local source into an isolated Codex project. Its installed instructions matched the source and the expected state markers.
+- Skill frontmatter, Markdown file/image references, and SVG XML checks passed. The shared-yellow state card was visually reviewed in local Chrome; the yellow running GIF has 32 encoded frames, a 2.8-second cycle, and infinite looping.
+- Legacy active markers remain only in the explicit upgrade-recognition rule. Existing verification records above describe their respective historical versions.

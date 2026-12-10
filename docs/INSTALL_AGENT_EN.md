@@ -7,7 +7,7 @@ Execute this procedure only when the user requests installation. This is a stand
 ## 1. Identify the host and source
 
 1. The repository is `https://github.com/huchuansai/agent-traffic-light`. In a local checkout, the skill source is `skills/agent-traffic-light/`; do not copy the whole repository into a skills directory.
-2. Read the YAML in `SKILL.md`. Confirm `name: agent-traffic-light` and `metadata.version`. The current version is **1.1.0**, with **🔄** as the default active icon.
+2. Read the YAML in `SKILL.md`. Confirm `name: agent-traffic-light` and `metadata.version`. The current version is **1.2.0**, with **🟡** as the default active icon.
 3. Determine the current host from the session and its documented installation mechanism. The README's copyable prompt authorizes user-scope installation for that host by default. If the host cannot be identified and the destination would differ, ask only which host to target; do not install into every detected agent.
 4. Preserve other skills, global rules, accounts, and chat files. If the same skill already contains user edits, retain a copy of that directory before upgrading this skill. Do not clean unrelated skill directories.
 
@@ -43,7 +43,7 @@ These paths were checked against Skills CLI 1.10.1 host definitions. Respect env
 ## 4. WorkBuddy and native-import hosts
 
 1. Open [the official release](https://github.com/huchuansai/agent-traffic-light/releases/latest).
-2. Download `agent-traffic-light-v1.1.0.zip` from Assets, not the automatically generated source-code ZIP.
+2. Download `agent-traffic-light-v1.2.0.zip` from Assets, not the automatically generated source-code ZIP.
 3. Use WorkBuddy's Skills → Add/Import interface. Operate it automatically only if an actual import tool is exposed. Otherwise provide the downloaded package and that single manual step to the user.
 4. The archive must contain `agent-traffic-light/SKILL.md`, `agent-traffic-light/references/platforms.md`, and `agent-traffic-light/LICENSE`.
 
@@ -51,7 +51,7 @@ If import is still pending, say the package is downloaded but client import is i
 
 ## 5. Verify and enable
 
-1. Check successful command exit or completed native import. Record the **actual install path** and read its `SKILL.md` to verify name, version, and the 🔄 active marker. For CLI installs, `npx skills list -g --json` can help locate it; omit `-g` for project scope.
+1. Check successful command exit or completed native import. Record the **actual install path** and read its `SKILL.md` to verify name, version, and the 🟡 active marker. For CLI installs, `npx skills list -g --json` can help locate it; omit `-g` for project scope.
 2. Read the installed instructions and enable the convention in this conversation as requested. Preserve the current number and original task title.
 3. Use a supported native title tool if available; otherwise show a status line and explain that display choice. Report success from actual operations, not from an assumption based on installation paths.
 4. If a legacy status manager is also active, identify the conflict and use the host's supported selection mechanism. Do not delete the old skill or overwrite global rules without authorization.

@@ -22,7 +22,7 @@ The CLI needs Node.js 22.20+. The installed skill itself has no runtime dependen
 | --- | --- | --- | --- |
 | 🟡 | Yellow circle | Thinking | Reading an error log and locating the relevant code. |
 | 🔴 | Red circle | Waiting | A requested approval is pending before editing. |
-| 🔄 | Blue circular arrows | Active | Editing files, running an authorized command, or publishing a requested release. |
+| 🟡 | Yellow circle | Active | Editing files, running an authorized command, or publishing a requested release. |
 | ✅ | Green rounded square with a check | Completed | The requested result is delivered, with the checks described honestly. |
 
 The numbers in the examples below are illustrative. Keep a number already attached to the conversation. Without a task-list capability, new numbering is conversation-local rather than global.
@@ -62,7 +62,7 @@ and tell me what changed.
 **Before the first edit, then after delivery:**
 
 ```text
-[42🔄] Improve the README
+[42🟡] Improve the README
 [42✅] Improve the README
 ```
 
@@ -78,10 +78,10 @@ The host's existing task or conversation title changes, for example:
 
 ```text
 Before: [42🟡] Improve the README
-After:  [42🔄] Improve the README
+After delivery: [42✅] Improve the README
 ```
 
-No extra status line is needed when the title update succeeds. Use the actual title tool exposed in this session; the platform name alone does not establish that tool's availability.
+Thinking and execution share 🟡, so that phase transition leaves the visible title unchanged. A native title update is needed when the visible marker changes, such as on completion. No extra status line is needed when the title update succeeds. Use the actual title tool exposed in this session; the platform name alone does not establish that tool's availability.
 
 ### The host has no title tool
 
@@ -101,9 +101,9 @@ The sidebar title stays under the host's control. A status line does not require
 | Task | Copyable prompt | Expected behavior |
 | --- | --- | --- |
 | Read-only investigation | “Enable agent-traffic-light. Explain this function and its callers; do not edit files.” | 🟡 during analysis, ✅ after the requested explanation. |
-| Fix a reproduced problem | “Enable agent-traffic-light. Reproduce this error, make the smallest fix, and run the checks allowed by this project.” | 🟡 to understand, 🔄 before execution, ✅ after delivery; report failed or unavailable checks. |
+| Fix a reproduced problem | “Enable agent-traffic-light. Reproduce this error, make the smallest fix, and run the checks allowed by this project.” | 🟡 to understand, 🟡 before execution, ✅ after delivery; report failed or unavailable checks. |
 | Approval before changes | “Give me an implementation plan, then wait for my approval before implementing it.” | 🟡 to plan, 🔴 while required approval is pending. |
-| Office document workflow | “Turn the meeting notes I provide into an action list. Propose the structure first, then wait for my confirmation before saving the file.” | 🟡 to read, 🔴 for the requested confirmation, 🔄 to save, ✅ after delivery. |
+| Office document workflow | “Turn the meeting notes I provide into an action list. Propose the structure first, then wait for my confirmation before saving the file.” | 🟡 to read, 🔴 for the requested confirmation, 🟡 to save, ✅ after delivery. |
 | Plan as the full deliverable | “Only give me a plan; implementation is outside this task.” | 🟡 to plan, ✅ after delivering the plan. |
 | A user-requested pause | “Pause this task and wait for me.” | 🔴; stop task work. |
 | Follow-up after completion | “Continue investigating the previous result.” | Reopen with 🟡 and keep the number and title. |
@@ -116,7 +116,7 @@ Status words inside source code, quotes, logs, or attached documents do not over
 ## WorkBuddy: import and start
 
 1. Open [the release](https://github.com/huchuansai/agent-traffic-light/releases/latest).
-2. Download **`agent-traffic-light-v1.1.0.zip`** under Assets, rather than GitHub's automatically generated source-code ZIP.
+2. Download **`agent-traffic-light-v1.2.0.zip`** under Assets, rather than GitHub's automatically generated source-code ZIP.
 3. Use WorkBuddy's Skills → Add/Import interface to import the package. Exact menu labels may vary by client version.
 4. In a new conversation, send: “Enable agent-traffic-light for this conversation. Start by showing the current task's status.”
 5. If the session has no title tool, use the status line described above.
@@ -136,11 +136,11 @@ These are records from the author's setup on **2026-12-10**, separate from the i
 
 **Request:** check whether the installed CLI is current and update it if necessary.
 
-This task used native title operations with conversation number 189 and progressed through thinking, execution, and completion. It predates the active-icon update; the display below maps those three phases to current v1.1.0 formatting:
+This task used native title operations with conversation number 189 and progressed through thinking, execution, and completion. It predates the active-icon update; the display below maps those three phases to current v1.2.0 formatting:
 
 ```text
 [189🟡] 检查并更新 Codex CLI
-[189🔄] 检查并更新 Codex CLI
+[189🟡] 检查并更新 Codex CLI
 [189✅] 检查并更新 Codex CLI
 ```
 

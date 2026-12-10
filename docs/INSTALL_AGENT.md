@@ -7,7 +7,7 @@
 ## 一、确认宿主与安装源
 
 1. 仓库为 `https://github.com/huchuansai/agent-traffic-light`。已有本地源码仓库时，技能源目录为 `skills/agent-traffic-light/`；Release 技能包解压后直接得到 `agent-traffic-light/`。不要把整个源码仓库复制进技能目录。
-2. 读取 `SKILL.md` 的 YAML，确认 `name: agent-traffic-light` 和 `metadata.version`。当前版本为 **1.1.0**，执行中默认图标为 **🔄**。
+2. 读取 `SKILL.md` 的 YAML，确认 `name: agent-traffic-light` 和 `metadata.version`。当前版本为 **1.2.0**，执行中默认图标为 **🟡**。
 3. 根据当前会话与宿主公开的安装方式确定目标。用户未指定范围时，本指南的复制提示默认授权为当前宿主做用户级安装。若无法判断当前宿主且会影响安装目标，只询问宿主名称；不要安装到所有检测到的智能体。
 4. 保留其他技能、全局规则、账号和聊天文件。已有同名技能且包含用户修改时，先保留该目录副本，再更新这个技能；不要清理其他技能目录。
 
@@ -43,7 +43,7 @@ npx skills add huchuansai/agent-traffic-light --skill agent-traffic-light -g -a 
 ## 四、WorkBuddy 或需要原生导入的宿主
 
 1. 打开 [正式发布页](https://github.com/huchuansai/agent-traffic-light/releases/latest)。
-2. 下载 Assets 中的 `agent-traffic-light-v1.1.0.zip`，不是自动生成的源码 ZIP。
+2. 下载 Assets 中的 `agent-traffic-light-v1.2.0.zip`，不是自动生成的源码 ZIP。
 3. 在 WorkBuddy 的「技能 → 添加/导入」入口导入。只有宿主实际提供可调用的导入工具时才由 Agent 操作；否则把下载文件与这一步说明交给用户。
 4. 包内应有 `agent-traffic-light/SKILL.md`、`agent-traffic-light/references/platforms.md` 和 `agent-traffic-light/LICENSE`。
 
@@ -51,7 +51,7 @@ npx skills add huchuansai/agent-traffic-light --skill agent-traffic-light -g -a 
 
 ## 五、验证安装并启用
 
-1. 检查命令成功退出，或确认原生导入已完成。记录**实际安装路径**，读取该路径中的 `SKILL.md`，核对名称、版本及 🔄 执行图标。CLI 安装可用 `npx skills list -g --json` 辅助定位；项目安装去掉 `-g`。
+1. 检查命令成功退出，或确认原生导入已完成。记录**实际安装路径**，读取该路径中的 `SKILL.md`，核对名称、版本及 🟡 执行图标。CLI 安装可用 `npx skills list -g --json` 辅助定位；项目安装去掉 `-g`。
 2. 读取安装后的完整技能正文，在当前会话按用户要求启用。保留现有编号和任务标题。
 3. 当前会话有受支持的标题工具时同步标题；否则显示一个状态行，并说明当前采用这种展示方式。只根据实际操作报告成功，不把安装目录存在当成标题工具可用的证据。
 4. 如果旧版管理器也在生效，说明具体冲突，并按宿主支持的方式选择一个；不擅自删除旧技能或覆盖其全局规则。

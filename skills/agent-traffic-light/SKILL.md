@@ -1,9 +1,9 @@
 ---
 name: agent-traffic-light
-description: Maintains numbered task titles and four lifecycle indicators (thinking, waiting, active, completed). Use when the user enables traffic-light status tracking for an agent conversation, requests a status change or renumbering, or continues a conversation already using this convention. Works alongside task-specific skills and uses a visible status line when the host cannot rename conversations.
+description: Maintains numbered task titles and four lifecycle states (thinking, waiting, active, completed) with a shared yellow in-progress marker. Use when the user enables traffic-light status tracking for an agent conversation, requests a status change or renumbering, or continues a conversation already using this convention. Works alongside task-specific skills and uses a visible status line when the host cannot rename conversations.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Agent Traffic Light
@@ -22,7 +22,7 @@ Use one bracket pair containing a stable sequence number and one status icon:
 
 ```text
 [01🟡] Example task
-[01🔄] Example task
+[01🟡] Example task
 [01🔴] Example task
 [01✅] Example task
 ```
@@ -30,11 +30,11 @@ Use one bracket pair containing a stable sequence number and one status icon:
 | Internal state | Default icon | Use when |
 | --- | --- | --- |
 | `thinking` | 🟡 | Reading, exploring, analyzing, reviewing, or planning. |
-| `active` | 🔄 | Starting authorized edits or substantive execution. Set immediately before the first such action. |
+| `active` | 🟡 | Starting authorized edits or substantive execution. Set immediately before the first such action. |
 | `waiting` | 🔴 | Paused for user input, approval, an explicit pause, or a concrete blocker that prevents progress. |
 | `completed` | ✅ | The requested outcome is delivered with no required work remaining, or the user explicitly marks it done. |
 
-The active marker is the blue circular-arrows emoji `🔄`; green is reserved for the completed marker. Emoji glyphs vary by host font, and the title icon itself is static. Keep only the icon in the title prefix. Use at least two number digits (`01`–`99`, then `100`); keep the number stable across state changes and follow-ups. Users may customize icons, number width, and starting number. Reuse their configuration from the conversation or existing instructions; do not create a configuration file unless requested.
+Thinking and active intentionally share the yellow-circle marker `🟡`; completion remains `✅`. Infer the phase from the actual workflow, not from the yellow icon alone. A thinking-to-active transition needs no title write when its rendered title is unchanged; use ordinary progress text when the phase matters. Emoji glyphs vary by host font, and the title icon itself is static. Keep only the icon in the title prefix. Use at least two number digits (`01`–`99`, then `100`); keep the number stable across state changes and follow-ups. Users may customize icons, number width, and starting number. Reuse their configuration from the conversation or existing instructions; do not create a configuration file unless requested.
 
 ## Choose the display surface
 
@@ -48,7 +48,7 @@ Only claim a native title update after the operation succeeds. A proposed title,
 
 ## Choose the number and title
 
-Recognize the legacy `🧩` active prefix from v1.0.0 as a managed prefix too. Preserve its number and original title, then use `🔄` at the next active transition unless the user explicitly chose a different icon.
+Recognize the legacy `🧩` (v1.0.0) and `🔄` (v1.1.0) active prefixes as managed prefixes too. Preserve the number and original title, then use `🟡` at the next active transition unless the user explicitly chose a different icon.
 
 - Preserve a number already attached to the current conversation in this convention.
 - For a new managed conversation, use an explicit user-provided number when given. Otherwise inspect the available titles in the host's current task list and choose one above the highest managed number visible there. Include archived items only if that list exposes them. An empty list starts at `01`.

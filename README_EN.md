@@ -2,13 +2,13 @@
   <img src="docs/images/logo.svg" width="80" alt="Agent Traffic Light logo" />
   <h1>Agent Traffic Light</h1>
   <p><strong>Make agent task progress visible at a glance.</strong></p>
-  <p>🟡 Thinking · 🔄 Running · 🔴 Waiting · ✅ Completed</p>
+  <p>🟡 Thinking · 🟡 Running · 🔴 Waiting · ✅ Completed</p>
   <p><a href="README.md">简体中文</a> | <strong>English</strong></p>
-  <p><a href="https://github.com/huchuansai/agent-traffic-light/releases/latest">v1.1.0 Stable</a> · <a href="LICENSE">MIT</a> · Standard Agent Skills · No skill runtime dependencies</p>
+  <p><a href="https://github.com/huchuansai/agent-traffic-light/releases/latest">v1.2.0 Stable</a> · <a href="LICENSE">MIT</a> · Standard Agent Skills · No skill runtime dependencies</p>
   <p><a href="#install-and-enable">Install</a> | <a href="#states-and-visible-effects">States</a> | <a href="#features">Features</a> | <a href="#host-support">Hosts</a> | <a href="docs/EXAMPLES.md">Examples</a></p>
 </div>
 
-![Four states: yellow thinking, blue circular arrows running, red waiting, and a green completion check](docs/images/states-en.svg)
+![Four states: yellow thinking and running, red waiting, and a green completion check](docs/images/states-en.svg)
 
 A **public, open-source, portable task-status skill** for Codex, Antigravity, Cursor, WorkBuddy, and other hosts that can load standard `SKILL.md` packages. Use a native title tool when exposed; otherwise show a status line in the conversation.
 
@@ -58,7 +58,7 @@ Without `-g`, project scope is the default. The skill itself is Markdown and nee
 
 ### Option 3: import the skill ZIP
 
-Download **`agent-traffic-light-v1.1.0.zip`** from the Assets section of [Releases](https://github.com/huchuansai/agent-traffic-light/releases/latest). Import it through the client's Skills interface. WorkBuddy supports a Skills → Add/Import workflow; exact menu labels vary by version.
+Download **`agent-traffic-light-v1.2.0.zip`** from the Assets section of [Releases](https://github.com/huchuansai/agent-traffic-light/releases/latest). Import it through the client's Skills interface. WorkBuddy supports a Skills → Add/Import workflow; exact menu labels vary by version.
 
 Choose the named **skill package**, not GitHub's automatic source-code ZIP. It contains `SKILL.md`, the host reference, and the MIT license.
 
@@ -66,7 +66,7 @@ Choose the named **skill package**, not GitHub's automatic source-code ZIP. It c
 
 ```text
 Enable agent-traffic-light in this conversation. Keep the existing number
-and task title, and use 🟡 thinking, 🔄 running, 🔴 waiting, and ✅ completed
+and task title, and use 🟡 thinking, 🟡 running, 🔴 waiting, and ✅ completed
 as the task actually progresses.
 ```
 
@@ -82,7 +82,7 @@ and at lifecycle boundaries, alongside task-specific skills.
 | Symbol | Shape and color | State | Use when |
 | --- | --- | --- | --- |
 | 🟡 | Yellow circle | Thinking `thinking` | Reading, understanding, investigating, or planning. |
-| 🔄 | Blue circular arrows | Running `active` | Starting authorized edits or substantive actions. |
+| 🟡 | Yellow circle | Running `active` | Starting authorized edits or substantive actions. |
 | 🔴 | Red circle | Waiting `waiting` | Paused for required input, approval, an explicit pause, or an unblock. |
 | ✅ | Green check box | Completed `completed` | The requested result is delivered and appropriately checked, or the user explicitly marks it done. |
 
@@ -90,16 +90,16 @@ Explanatory status labels:
 
 ```text
 [42🟡] Thinking...
-[42🔄] Running...
+[42🟡] Running...
 [42🔴] Waiting...
 [42✅] Completed
 ```
 
-Real tasks keep their original title, such as `[42🔄] Project documentation update`; `42` is an example. **Blue means work is running; green is reserved for completion.** Emoji glyphs vary by host font.
+Real tasks keep their original title, such as `[42🟡] Project documentation update`; `42` is an example. **Thinking and running share yellow; a green check marks completion.** Thinking-to-running transitions keep the same title marker; normal progress messages explain the phase. Emoji glyphs vary by host font.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/active-running.gif" alt="Illustrated blue circular-arrows running animation" /><p><strong>Running animation</strong>: a documentation illustration. The title's 🔄 is a static character and needs no rapid background renaming.</p></td>
+    <td width="50%"><img src="docs/images/active-running.gif" alt="Illustrated pulsing yellow running indicator" /><p><strong>Running animation</strong>: a documentation illustration. The title's 🟡 is a static character and needs no rapid background renaming.</p></td>
     <td width="50%"><img src="docs/images/lifecycle-en.svg" alt="Thinking, running, optional waiting, and completion lifecycle" /><p><strong>Follow actual progress</strong>: waiting is optional; execution resumes after the required input arrives.</p></td>
   </tr>
 </table>
@@ -118,8 +118,8 @@ Real tasks keep their original title, such as `[42🔄] Project documentation up
 | Send this to your agent | Expected behavior |
 | --- | --- |
 | “Analyze the material I provide and give a conclusion without editing files.” | 🟡 analyze → ✅ deliver the conclusion. |
-| “Give an implementation plan, then wait for my confirmation before editing.” | 🟡 plan → 🔴 wait; after confirmation, 🔄 execute → ✅ deliver. |
-| “Turn my meeting notes into an action list and save it to the specified file.” | 🟡 understand → 🔄 organize and save → ✅ deliver the file. |
+| “Give an implementation plan, then wait for my confirmation before editing.” | 🟡 plan → 🔴 wait; after confirmation, 🟡 execute → ✅ deliver. |
+| “Turn my meeting notes into an action list and save it to the specified file.” | 🟡 understand → 🟡 organize and save → ✅ deliver the file. |
 
 For copyable prompts, before/after effects, and observed operations, see **[Examples and real results](docs/EXAMPLES.md)**.
 
@@ -147,7 +147,7 @@ npx skills remove agent-traffic-light -g -a codex -y
 
 Use the same host name as the original install; omit `-g` for project scope. Update or remove manually imported skills through the same host's Skills management interface.
 
-v1.1.0 standardizes the active icon to 🔄. It recognizes the v1.0.0 active prefix while preserving the number and title. Explicit user icon customizations still take precedence.
+v1.2.0 uses 🟡 for both thinking and running, while completion stays ✅. It recognizes active prefixes from v1.0.0 and v1.1.0 while preserving the number and title. Explicit user icon customizations still take precedence.
 
 ## FAQ
 
