@@ -162,7 +162,7 @@ npx skills@1.10.1 add huchuansai/agent-traffic-light \
 
 ### 用例三：发布可下载的技能包
 
-**实际结果：**公开仓库、v1.1.0 Release、导入 ZIP 与 SHA-256 文件均已可用。[打包流水线](https://github.com/huchuansai/agent-traffic-light/actions/runs/48547192872)成功完成，公开附件哈希与本地包一致。
+**实际结果：**公开仓库、v1.2.0 Release、导入 ZIP 与 SHA-256 文件均已可用。[打包流水线](https://github.com/huchuansai/agent-traffic-light/actions/runs/48552259733)成功完成，公开附件哈希与本地包一致。
 
 ![真实公开仓库截图，可见 Public 标识](images/github-public.jpg)
 

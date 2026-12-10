@@ -18,7 +18,7 @@ Create the ZIP from the committed skill directory, attach it to the GitHub Relea
 The maintainer's packaging script requires Python 3.8+ and Git; these are not skill runtime dependencies:
 
 ```sh
-python3 scripts/package_release.py --tag v1.1.0
+python3 scripts/package_release.py --tag v1.2.0
 ```
 
 The script reads the tagged Git files and fixes ZIP metadata so repeated builds produce the same bytes in the same Python/zlib environment. To upload without a local GitHub API connection, first create a release draft for that tag, then manually run **Actions → Package release** with the tag. The workflow uploads only the import ZIP and checksum to that existing release. Review the files and publish the draft.
@@ -44,7 +44,13 @@ Read the current contribution policy before submitting. Use one concise entry po
 
 Publishing this package does not migrate existing local installations, alter global rules, or grant any new conversation-management permissions. Users choose installation scope and activation rules in their own host.
 
-## Current release — v1.1.0, 2026-12-10
+## Current release — v1.2.0, 2026-12-10
+
+Thinking and execution share the yellow 🟡 marker. Waiting remains 🔴 and completion remains ✅. Logical phases stay distinct, and unchanged visible titles are not rewritten. The Chinese-first homepage, English documentation, Agent installation guides, artwork, animation, and repository About description use the same convention.
+
+[v1.2.0](https://github.com/huchuansai/agent-traffic-light/releases/tag/v1.2.0) is published as Latest with its skill ZIP and checksum. [Packaging run #3](https://github.com/huchuansai/agent-traffic-light/actions/runs/48552259733) succeeded. The public asset SHA-256 matches the local package: `6cf529d37db1936e607fbdf0c515dff6b769a9ad762907fe11b0c4cb792b8f44`.
+
+## Previous release — v1.1.0, 2026-12-10
 
 The default homepage is Chinese, with English in `README_EN.md`. Both languages include a complete copy-to-agent installation prompt and a dedicated installation guide. The default active marker is blue 🔄, with green reserved for completion.
 
