@@ -43,3 +43,24 @@ Read the current contribution policy before submitting. Use one concise entry po
 ## Scope
 
 Publishing this package does not migrate existing local installations, alter global rules, or grant any new conversation-management permissions. Users choose installation scope and activation rules in their own host.
+
+## Publication status — 2026-12-10
+
+| Channel | Observed result |
+| --- | --- |
+| GitHub source | Public repository, `main` pushed, `v1.0.0` tag published. |
+| GitHub Release | [v1.0.0](https://github.com/huchuansai/agent-traffic-light/releases/tag/v1.0.0) published with import ZIP and checksum. |
+| Release packaging | [Package release run #1](https://github.com/huchuansai/agent-traffic-light/actions/runs/48541737902) succeeded; published ZIP digest matches the local build. |
+| Skills CLI | Public-source installation succeeded for the four agent targets recorded in `VALIDATION.md`. |
+| skills.sh directory | Detail and repository pages returned 404 when checked after installation. Telemetry receipt and indexing are not confirmed. |
+| VoltAgent/awesome-agent-skills | No PR submitted: requires community adoption and excludes brand-new skills. |
+| heilcheng/awesome-agent-skills | No PR submitted: its [agent instructions](https://github.com/heilcheng/awesome-agent-skills/blob/main/AGENTS.md) require at least 20 stars and prohibit submissions for repositories younger than 14 days. |
+| travisvn/awesome-claude-skills | No PR submitted: [guidelines](https://github.com/travisvn/awesome-claude-skills/blob/main/CONTRIBUTING.md) require at least 10 stars and exclude AI-assisted submissions. |
+| JackyST0/awesome-agent-skills | No PR submitted: [guidelines](https://github.com/JackyST0/awesome-agent-skills/blob/main/CONTRIBUTING.md) require at least 512 stars. |
+| ComposioHQ/awesome-claude-skills | No PR submitted: [guidelines](https://github.com/ComposioHQ/awesome-claude-skills/blob/master/CONTRIBUTING.md) require testing on a Claude surface; this release has not been run there. |
+
+A concise candidate entry for a future eligible link catalog, to be adjusted to its current format:
+
+```markdown
+- [huchuansai/agent-traffic-light](https://github.com/huchuansai/agent-traffic-light/tree/main/skills/agent-traffic-light) - Numbered task titles and lifecycle indicators with a portable status-line fallback.
+```
