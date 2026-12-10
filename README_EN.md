@@ -10,35 +10,23 @@
 
 ![Four states: yellow thinking and running, red waiting, and a green completion check](docs/images/states-en.svg)
 
-A **public, open-source, portable task-status skill** for Codex, Antigravity, Cursor, WorkBuddy, and other hosts that can load standard `SKILL.md` packages. Use a native title tool when exposed; otherwise show a status line in the conversation.
+Automatically number agent tasks and mark their progress with 🟡 in progress, 🔴 waiting, and ✅ completed, so multiple conversations are easy to scan. Keep the number when continuing a task, with support for pause, resume, custom icons, and scoped renumbering.
+
+Works with Codex, Antigravity, Cursor, WorkBuddy, and other hosts that can load standard `SKILL.md` packages. Use a native title tool when exposed; otherwise show a status line in the conversation.
 
 ## Install and enable
 
 ### Option 1: copy this whole prompt to your agent
 
-**Copy the complete block below and send it to the agent you use.** It covers installation, verification, and activation for the current conversation:
+**Copy this prompt and send it to your agent:**
 
 ```text
-Please install and enable Agent Traffic Light:
+Please install and enable Agent Traffic Light for my current agent:
 https://github.com/huchuansai/agent-traffic-light
-
-Read README_EN.md and docs/INSTALL_AGENT_EN.md first.
-Identify the agent I am currently using. Prefer an existing compatible
-Node.js runtime and the Skills CLI. Install only agent-traffic-light
-for this host, using user scope by default.
-If no compatible runtime exists, follow the guide's standard skill-folder
-or official Release-package route; do not force a system Node.js upgrade
-just to install a Markdown skill.
-Preserve other skills, account settings, chat history, global rules,
-and existing task numbers. Do not force-quit or restart the client.
-Verify the skill name, version, and actual install path, read SKILL.md,
-and enable it in this conversation. Tell me whether it uses a native
-title or a conversation status line.
-If importing requires a manual step, explain only that necessary step
-and do not claim installation has already succeeded.
+Read README_EN.md and docs/INSTALL_AGENT_EN.md, then follow the installation guide.
 ```
 
-See the **[Agent installation guide](docs/INSTALL_AGENT_EN.md)** for a local checkout, CLI installation, installation without Node.js, and WorkBuddy import.
+See the **[Agent installation guide](docs/INSTALL_AGENT_EN.md)** for detailed installation and verification steps.
 
 ### Option 2: run the command yourself
 

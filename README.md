@@ -10,31 +10,23 @@
 
 ![四种状态：黄色圆点思考、黄色实心圆点执行、红色圆点等待、绿色对勾完成](docs/images/states-zh-CN.svg)
 
-这是一个**公开、开源、跨智能体的任务状态技能**。支持 Codex、Antigravity、Cursor、WorkBuddy 等能加载标准 `SKILL.md` 的宿主。有标题工具时同步原生标题，否则在对话中显示状态行。
+为智能体任务自动编号，并根据进展标记 🟡 进行中、🔴 等待处理、✅ 已完成，让多个会话的状态一眼可见。继续已有任务时保留编号，支持暂停、继续、自定义图标和按范围重新编号。
+
+支持 Codex、Antigravity、Cursor、WorkBuddy 等能加载标准 `SKILL.md` 的宿主。有标题工具时同步原生标题，否则在对话中显示状态行。
 
 ## 安装与启用
 
 ### 方式一：整段复制给 Agent（推荐）
 
-**复制下面整段提示词，直接发给你正在使用的智能体。** 安装、检查和当前会话启用可一次说明清楚：
+**复制下面这段话，发给你正在使用的 Agent：**
 
 ```text
 请帮我安装并启用 Agent Traffic Light：
 https://github.com/huchuansai/agent-traffic-light
-
-先阅读仓库 README.md 和 docs/INSTALL_AGENT.md。
-识别我当前使用的智能体，优先使用已有的兼容 Node.js 和 Skills CLI，
-只为当前智能体安装 agent-traffic-light，默认使用用户级范围。
-没有兼容运行环境时，按指南使用标准技能目录或正式 Release 导入包，
-不要为安装这个 Markdown 技能强行升级系统 Node.js。
-保留其他技能、账户设置、聊天记录、全局规则以及已有任务编号，
-不要强制退出或重启客户端。
-安装后核对技能名称、版本和实际安装路径，读取 SKILL.md，
-在当前会话启用，并告诉我使用的是原生标题还是对话状态行。
-若必须由我手动导入，请只说明那个必要步骤，不要声称已经安装成功。
+先阅读 README.md 和 docs/INSTALL_AGENT.md，按指南为当前智能体安装并启用。
 ```
 
-详细流程见 **[Agent 安装指南](docs/INSTALL_AGENT.md)**。该指南同时覆盖已有本地目录、CLI 安装、无 Node.js 的目录安装和 WorkBuddy 导入。
+详细安装与验证步骤见 **[Agent 安装指南](docs/INSTALL_AGENT.md)**。
 
 ### 方式二：自己运行安装命令
 
