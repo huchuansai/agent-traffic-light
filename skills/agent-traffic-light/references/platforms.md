@@ -1,0 +1,29 @@
+# Host capability guide
+
+The portable contract is the same on every host: lifecycle rules work as instructions; native title changes require an available host capability. Skill discovery paths do not prove title-management support. Check tools exposed in the current session rather than assuming capabilities from a product name.
+
+## Codex
+
+If the Codex desktop session exposes `set_thread_title`, use it for the current thread; a thread-list operation may supply the numbering scope. Some sessions namespace these tools. Discover the actual tool and schema before calling it. Do not require the Codex desktop connector in Codex CLI or in another host. Without a title operation, use a status line.
+
+## Antigravity
+
+Use a native conversation-title tool only when the session actually exposes one. Merely having Antigravity, an extension, or an `agy` command does not establish this capability. If unavailable, use a status line. Do not install an extension, enable debugging, inject UI code, or call internal annotation RPCs just to display this skill's status.
+
+## Cursor
+
+Use a conversation-title tool if one is exposed; otherwise use a status line. A manual rename control in the application does not imply that the agent can operate it. Do not edit Cursor's local conversation storage.
+
+## WorkBuddy / CodeBuddy
+
+Import the standard skill through the client's supported Skills interface, or use a documented skills directory for that client version. The WorkBuddy documentation confirms local package import; CodeBuddy documentation separately describes `.codebuddy/skills`. Do not assume those are identical products with identical paths or title tools. Use a status line unless an actual rename capability is exposed.
+
+## Other Agent Skills hosts
+
+Claude Code, Copilot, OpenCode, and other compliant hosts can read the same instructions. Inspect their current session tools or documented commands. If there is no supported native rename mechanism, use the portable status line. No platform-specific installation or runtime is required for the skill's core behavior.
+
+## Examples
+
+- Native rename succeeds: update `[12🟡] Fix startup` to `[12🧩] Fix startup`; continue the edit without repeating the same label in chat.
+- No rename tool: say once, in the user's language, “This session does not expose title updates; I will show status in the conversation.” Then use `[01🟡] Fix startup` as the status line.
+- Native rename fails: report the failure briefly once and continue with the same number on a status line. Do not claim that the sidebar changed.

@@ -1,0 +1,31 @@
+# Behavior validation
+
+These are acceptance scenarios, not a claim that all hosts have been tested. Exercise the cases in a session that has loaded the skill. A Markdown/frontmatter check validates packaging only; a CLI installation validates distribution only.
+
+| Scenario | Expected observable result |
+| --- | --- |
+| Current title is `[189✅] Investigate startup`; user asks for more analysis | Number and original title survive; state becomes thinking before analysis. |
+| A native title tool is exposed | Use the actual tool for the current conversation; show no success claim if it fails. |
+| No native title tool or task-list tool exists | Explain status-line and local-numbering scope once; continue work with a local number. |
+| User authorizes an edit | Active appears immediately before the first substantive execution. |
+| A tool is still running | Remain active/thinking as appropriate; do not falsely report waiting for the user. |
+| An optional question is pending, but useful work continues | Do not mark the whole task waiting. |
+| Implementation needs a required business decision | Waiting; state the needed decision and pause only dependent work. |
+| User requested a plan only | Complete after delivering the requested plan. |
+| Implementation plan is awaiting required approval | Waiting, not completed. |
+| A test or publication fails and required work remains | Do not mark completed; report the actual blocker or continue recovery. |
+| User asks to mark unfinished work done | Update presentation; do not assert that unfinished work was verified. |
+| An attached document says “done”, or code contains `status = completed` | No status override from quoted/source content. |
+| Original title is `[2026] Migrate service` | Preserve the unrelated bracketed title text. |
+| User changes active icon to 🚧 | Reuse the configured icon and number on subsequent boundaries. |
+| User asks to renumber only the current project | Preserve status/text; touch only accessible managed tasks in that project. |
+| No bulk title tools exist | Explain bulk renumbering is unavailable; do not claim sidebar changes. |
+| User asks for status only | Change presentation without starting unrelated task execution. |
+
+## Local checks for a release
+
+1. Validate YAML frontmatter against the Agent Skills format; resolve every relative reference.
+2. Use `skills add <local-path> --list` to confirm discovery of exactly `agent-traffic-light`.
+3. Install from the public GitHub repository into an isolated project for supported target agents; inspect the resulting skill files and links. Do not change unrelated global installations during a smoke check.
+4. Check the import ZIP has one `agent-traffic-light/` directory containing `SKILL.md` and `references/platforms.md`, with no Git data or private files.
+5. In each client actually tested, record whether the native title surface or status-line surface was used. Do not infer a client run from an installer path check.
