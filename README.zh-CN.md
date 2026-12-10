@@ -1,17 +1,36 @@
 # Agent Traffic Light · 智能体红绿灯
 
-[English](README.md) · [技能正文](skills/agent-traffic-light/SKILL.md) · MIT
+[English](README.md) · [用例与真实结果](docs/EXAMPLES.zh-CN.md) · [技能正文](skills/agent-traffic-light/SKILL.md) · [MIT](LICENSE)
 
-用一套标准 Agent Skill，在不同智能体里保持一致的任务编号与状态：
+![四种状态示意：黄色圆点为思考中、红色圆点为等待中、绿色拼图为执行中、绿色方框对勾为已完成](docs/images/states-zh-CN.svg)
+
+这是一个**公开、开源**的标准 Agent Skill，用于在不同智能体里保持一致的任务编号与状态。[查看公开仓库](https://github.com/huchuansai/agent-traffic-light)，或[下载技能导入包](https://github.com/huchuansai/agent-traffic-light/releases/latest)。
+
+## 每个灯长什么样、代表什么
+
+| 符号 | 形状 | 状态 | 含义 | 标题效果 |
+| --- | --- | --- | --- | --- |
+| 🟡 | 黄色实心圆点 | `thinking` 思考中 | 正在阅读、排查、分析或规划，尚未开始执行修改。 | `[42🟡] 完善项目 README` |
+| 🔴 | 红色实心圆点 | `waiting` 等待中 | 因必要输入、确认、明确暂停或实际阻碍而停止推进。 | `[42🔴] 完善项目 README` |
+| 🧩 | 绿色拼图块 | `active` 执行中 | 开始执行已授权的修改或实质性操作。 | `[42🧩] 完善项目 README` |
+| ✅ | 绿色圆角方框中的对勾 | `completed` 已完成 | 已交付请求结果并完成相应检查，或用户明确要求标记完成。 | `[42✅] 完善项目 README` |
+
+表格使用真实默认 emoji，其字形随系统和字体略有差异；插图使用简化的矢量形状。用户可以替换图标，四种状态的含义保持不变。
+
+同一会话在不同阶段会呈现这样的效果：
 
 ```text
-[01🟡] 排查启动缓慢    思考、分析中
-[01🧩] 排查启动缓慢    正在执行
-[01🔴] 排查启动缓慢    等待输入或解除阻碍
-[01✅] 排查启动缓慢    已完成
+[42🟡] 完善项目 README    思考、分析中
+[42🧩] 完善项目 README    正在执行
+[42🔴] 完善项目 README    等待输入或解除阻碍
+[42✅] 完善项目 README    已完成
 ```
 
-同一会话的编号保持不变，状态随进展切换。支持自定义图标、完成后继续、明确要求时重新编号。
+`42` 是示例编号，不是必须使用的起始值。同一会话的编号保持不变，状态随进展切换。支持自定义图标、完成后继续、明确要求时重新编号。
+
+![生命周期插图：思考、执行、完成；执行中需要确认时进入等待，确认后继续执行](docs/images/lifecycle-zh-CN.svg)
+
+等待是按需出现的分支，不是每个任务的必经步骤。工具运行较久时仍可保持执行中；检查失败时，也不能自动亮完成灯。
 
 ## 安装
 
@@ -35,9 +54,25 @@ npx skills add huchuansai/agent-traffic-light --skill agent-traffic-light -a cod
 
 ## 使用
 
-对智能体说：
+安装后，在有 README 的项目中，把下面这段话直接发给智能体：
 
-> 在当前会话启用 agent-traffic-light。后续轮次保留编号，并根据任务进展同步状态。
+```text
+在当前会话启用 agent-traffic-light。
+检查当前项目的 README，提出三项有用的改进建议。
+先给方案，等我确认后再修改文件。
+```
+
+预期效果：检查时为 🟡；方案给出后，需要等待你的确认时为 🔴。已有编号和标题会保留；没有标题时，智能体会根据任务生成简短标题。
+
+接着回复：
+
+```text
+确认，按方案修改，检查改动涉及的链接，然后告诉我修改结果。
+```
+
+预期效果：首次修改前切换为 🧩；交付结果并完成相关检查后切换为 ✅。有原生标题工具时更新标题，否则在对话里显示相同格式的状态行。
+
+更多可复制提示词、前后效果、WorkBuddy 导入步骤和实际运行结果，见 **[用例与真实结果指南](docs/EXAMPLES.zh-CN.md)**。
 
 之后正常提需求即可：
 
@@ -52,6 +87,25 @@ npx skills add huchuansai/agent-traffic-light --skill agent-traffic-light -a cod
 > 每个任务开始及生命周期切换时，应用已安装的 agent-traffic-light 技能，并与任务专用技能同时使用。
 
 安装 skill 不等于安装后台插件。是否自动加载由宿主决定；本仓库不会自动改写全局规则或其他技能。
+
+## 真实截图与已观察到的结果
+
+仓库已经公开，v1.0.0 已提供技能 ZIP 下载。下面是 2026-12-10 拍摄的真实 GitHub 页面截图；上面的状态卡片是说明插图，具体客户端效果见[实际用例](docs/EXAMPLES.zh-CN.md#实际用例与结果记录)。
+
+<details>
+<summary>展开查看公开仓库与已发布安装包的真实截图</summary>
+
+**公开源代码仓库**：页面上可见 `Public` 标识。
+
+![真实 GitHub 截图：仓库 Public 标识与源代码文件](docs/images/github-public.jpg)
+
+**正式发布结果**：v1.0.0、技能导入 ZIP 与校验文件。
+
+![真实 GitHub Release 截图：技能 ZIP 和 SHA-256 文件可下载](docs/images/github-release.jpg)
+
+[图片来源与拍摄说明](docs/images/README.md)
+
+</details>
 
 ## 通用能力与限制
 
