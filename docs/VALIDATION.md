@@ -27,5 +27,14 @@ These are acceptance scenarios, not a claim that all hosts have been tested. Exe
 1. Validate YAML frontmatter against the Agent Skills format; resolve every relative reference.
 2. Use `skills add <local-path> --list` to confirm discovery of exactly `agent-traffic-light`.
 3. Install from the public GitHub repository into an isolated project for supported target agents; inspect the resulting skill files and links. Do not change unrelated global installations during a smoke check.
-4. Check the import ZIP has one `agent-traffic-light/` directory containing `SKILL.md` and `references/platforms.md`, with no Git data or private files.
+4. Check the import ZIP has one `agent-traffic-light/` directory containing `LICENSE`, `SKILL.md` and `references/platforms.md`, with no Git data or private files.
 5. In each client actually tested, record whether the native title surface or status-line surface was used. Do not infer a client run from an installer path check.
+
+## v1.0.0 checks — 2026-12-10
+
+- Skill Creator frontmatter validator: passed.
+- Markdown relative-file references: resolved.
+- Skills CLI 1.10.1 discovery from the local repository: exactly one skill found.
+- Public-source install using `skills add huchuansai/agent-traffic-light --skill agent-traffic-light -a codex cursor antigravity codebuddy -y`: succeeded in an isolated project.
+- The CLI selected the shared `.agents/skills/agent-traffic-light` directory for Codex, Cursor, and Antigravity, plus a CodeBuddy symlink. Installed instructions and platform reference matched the source byte for byte.
+- The original Codex convention has been used locally; the generalized instructions received a scenario review. No separate end-to-end client run is claimed for Codex CLI, Antigravity, Cursor, WorkBuddy, CodeBuddy, or Claude. WorkBuddy import is documented and the ZIP layout is checked, but an actual WorkBuddy import has not been performed.

@@ -8,6 +8,7 @@ For v1.0.0, distribute an import ZIP containing only:
 
 ```text
 agent-traffic-light/
+  LICENSE
   SKILL.md
   references/platforms.md
 ```
