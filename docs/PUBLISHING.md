@@ -15,6 +15,14 @@ agent-traffic-light/
 
 Create the ZIP from the committed skill directory, attach it to the GitHub Release, and attach its SHA-256 checksum. The source repository also includes bilingual installation instructions and acceptance scenarios.
 
+The maintainer's packaging script requires Python 3.8+ and Git; these are not skill runtime dependencies:
+
+```sh
+python3 scripts/package_release.py --tag v1.0.0
+```
+
+The script reads the tagged Git files and fixes ZIP metadata so repeated builds produce the same bytes in the same Python/zlib environment. To upload without a local GitHub API connection, first create a release draft for that tag, then manually run **Actions → Package release** with the tag. The workflow uploads only the import ZIP and checksum to that existing release. Review the files and publish the draft.
+
 ## skills.sh
 
 [The official FAQ](https://skills.sh/docs/faq) says listing is driven by anonymous Skills CLI installation telemetry. There is no separate catalog PR requirement. Confirm the public repository can be discovered and installed using:
