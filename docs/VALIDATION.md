@@ -4,7 +4,7 @@ These are acceptance scenarios, not a claim that all hosts have been tested. Exe
 
 | Scenario | Expected observable result |
 | --- | --- |
-| Current title is `[189✅] Investigate startup`; user asks for more analysis | Number and original title survive; state becomes thinking before analysis. |
+| Current title is `[189✅] Example task`; user asks for more analysis | Number and original title survive; state becomes thinking before analysis. |
 | A native title tool is exposed | Use the actual tool for the current conversation; show no success claim if it fails. |
 | No native title tool or task-list tool exists | Explain status-line and local-numbering scope once; continue work with a local number. |
 | User authorizes an edit | Active appears immediately before the first substantive execution. |

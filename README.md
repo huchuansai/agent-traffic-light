@@ -8,25 +8,25 @@ A **public, open-source** Agent Skill for numbered task titles and visible lifec
 
 ## What each light means
 
-| Symbol | Shape | State | Meaning | Example title |
+| Symbol | Shape | State | Meaning | Status display example |
 | --- | --- | --- | --- | --- |
-| 🟡 | Yellow circle | `thinking` | Reading, investigating, or planning before execution. | `[42🟡] Improve the README` |
-| 🔴 | Red circle | `waiting` | Paused for required input, approval, an explicit pause, or an unblock. | `[42🔴] Improve the README` |
-| 🧩 | Green puzzle piece | `active` | Carrying out authorized edits or substantive actions. | `[42🧩] Improve the README` |
-| ✅ | Green rounded box with a check | `completed` | The requested outcome is delivered and appropriately checked, or the user explicitly marks it done. | `[42✅] Improve the README` |
+| 🟡 | Yellow circle | `thinking` | Reading, investigating, or planning before execution. | `[42🟡] Thinking...` |
+| 🔴 | Red circle | `waiting` | Paused for required input, approval, an explicit pause, or an unblock. | `[42🔴] Waiting...` |
+| 🧩 | Green puzzle piece | `active` | Carrying out authorized edits or substantive actions. | `[42🧩] Running...` |
+| ✅ | Green rounded box with a check | `completed` | The requested outcome is delivered and appropriately checked, or the user explicitly marks it done. | `[42✅] Completed` |
 
 These are the actual default emoji. Their appearance varies with the operating system and font; the state illustrations use simplified vector shapes. Users can change the icons without changing the four state meanings.
 
-One conversation might look like this over time:
+The four status labels look like this:
 
 ```text
-[42🟡] Improve the README     thinking
-[42🧩] Improve the README     executing
-[42🔴] Improve the README     waiting
-[42✅] Improve the README     completed
+[42🟡] Thinking...
+[42🧩] Running...
+[42🔴] Waiting...
+[42✅] Completed
 ```
 
-`42` is an example, not a required starting number. Keep the same conversation number while its status changes. Customize icons, resume completed tasks, or explicitly renumber a supported task list.
+These are explanatory state labels; real conversations keep their original task titles. `42` is an example, not a required starting number. Keep the same conversation number while its status changes. Customize icons, resume completed tasks, or explicitly renumber a supported task list.
 
 ![Lifecycle illustration: thinking leads to active work and completion; a required decision can pause active work and return to it after confirmation](docs/images/lifecycle-en.svg)
 

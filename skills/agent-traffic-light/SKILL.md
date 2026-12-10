@@ -21,10 +21,10 @@ Honor the user's language and existing title. This skill changes status presenta
 Use one bracket pair containing a stable sequence number and one status icon:
 
 ```text
-[01🟡] Investigate slow startup
-[01🧩] Investigate slow startup
-[01🔴] Investigate slow startup
-[01✅] Investigate slow startup
+[01🟡] Example task
+[01🧩] Example task
+[01🔴] Example task
+[01✅] Example task
 ```
 
 | Internal state | Default icon | Use when |
