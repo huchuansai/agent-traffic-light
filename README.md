@@ -26,7 +26,7 @@ https://github.com/huchuansai/agent-traffic-light
 先阅读 README.md 和 docs/INSTALL_AGENT.md，按指南为当前智能体安装并启用。
 ```
 
-详细安装与验证步骤见 **[Agent 安装指南](docs/INSTALL_AGENT.md)**。
+按这段提示安装后，Agent 会在当前会话启用技能，并说明如何让新会话自动使用。只有你明确要求时，Agent 才会修改全局规则。详见 **[Agent 安装指南](docs/INSTALL_AGENT.md)**。
 
 ### 方式二：自己运行安装命令
 
@@ -50,14 +50,16 @@ npx skills add huchuansai/agent-traffic-light --skill agent-traffic-light -g -a 
 
 请选择命名为 `agent-traffic-light-v*.zip` 的**技能包**，不要把 GitHub 自动生成的整个源码 ZIP 当成技能包。包内包含 `SKILL.md`、平台参考和 MIT 许可。
 
-### 安装后，复制这句开始使用
+### 手动安装后，复制这句开始使用
 
 ```text
 在当前会话启用 agent-traffic-light，保留已有编号和任务标题，
 按实际进展切换 🟡 思考、🟡 执行、🔴 等待、✅ 完成。
 ```
 
-希望新会话也采用时，可以自行把下面一句加入宿主的持久指令或始终应用规则：
+### 让新会话自动使用（可选）
+
+如果当前智能体支持修改全局规则，可以直接回复「帮我全局启用」。你也可以把下面这段话加入当前智能体的持久指令或始终应用的规则。
 
 ```text
 每个任务开始及生命周期切换时，应用已安装的 agent-traffic-light 技能，

@@ -56,19 +56,26 @@ If import is still pending, say the package is downloaded but client import is i
 3. Use a supported native title tool if available; otherwise show a status line and explain that display choice. Report success from actual operations, not from an assumption based on installation paths.
 4. If a legacy status manager is also active, identify the conflict and use the host's supported selection mechanism. Do not delete the old skill or overwrite global rules without authorization.
 5. Report the version, path, scope, current display surface, and whether the host needs a skills reload. Do not force-quit or restart the client, or send additional test prompts that trigger business tasks.
+6. **End the successful installation reply with the guidance in section 6 by default.** This applies to Codex, Antigravity, Cursor, WorkBuddy, CodeBuddy, and all other hosts. Give the guidance once and skip it during routine tasks.
 
 **Installed files, a loaded skill, and a displayed title/status are distinct observations.** Report each according to the evidence.
 
 ## 6. Future-conversation activation (optional)
 
-The installation prompt enables the current conversation. If the user wants the convention in future conversations, this can be added to persistent host instructions:
+**Offer guidance by default and let the user choose whether to enable the skill globally.** The README prompt authorizes user-scope installation and activation in the current conversation. If an equivalent global rule is already in place, report that fact and skip the offer. Avoid duplicate entries.
+
+When the skill is active in this conversation and the host supports global rules, use the following example. Replace “your agent” with the actual host name and include the copyable rule.
+
+> Agent Traffic Light is active in this conversation. I left your global rules unchanged. To use it automatically in new conversations, add the following text to the global rules for your agent.
 
 ```text
 Apply the installed agent-traffic-light skill at the start of each task
 and at lifecycle boundaries, alongside task-specific skills.
 ```
 
-Provide the snippet without rewriting global rules unless requested. Loading and native title support remain host capabilities.
+- **If you can edit global rules**, follow the snippet with “You can also reply ‘Enable Agent Traffic Light globally’ and I’ll set it up for you.” Only after explicit authorization, add this rule using the current host's supported method, preserve existing content, and verify the change.
+- **If setup is manual**, point to the verified settings location. If global rules are unavailable or support is uncertain, suggest pasting the instructions above into new conversations.
+- **For a project installation or a pending reload**, adapt the message to the actual scope and status. A global rule does not expand the installation scope. Skill loading and native title updates in future conversations depend on the host.
 
 ## Update and uninstall
 

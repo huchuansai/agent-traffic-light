@@ -26,7 +26,7 @@ https://github.com/huchuansai/agent-traffic-light
 Read README_EN.md and docs/INSTALL_AGENT_EN.md, then follow the installation guide.
 ```
 
-See the **[Agent installation guide](docs/INSTALL_AGENT_EN.md)** for detailed installation and verification steps.
+With this prompt, your agent enables the skill in the current conversation and explains how to use it automatically in future conversations. It changes global rules only at your explicit request. See the **[Agent installation guide](docs/INSTALL_AGENT_EN.md)** for details.
 
 ### Option 2: run the command yourself
 
@@ -50,7 +50,7 @@ Download **`agent-traffic-light-v1.2.0.zip`** from the Assets section of [Releas
 
 Choose the named **skill package**, not GitHub's automatic source-code ZIP. It contains `SKILL.md`, the host reference, and the MIT license.
 
-### After installation, send this to start
+### After a manual install, send this to start
 
 ```text
 Enable agent-traffic-light in this conversation. Keep the existing number
@@ -58,7 +58,9 @@ and task title, and use 🟡 thinking, 🟡 running, 🔴 waiting, and ✅ compl
 as the task actually progresses.
 ```
 
-For future conversations, you can add this to the host's persistent instructions or always-applied rule:
+### Use the skill automatically in new conversations (optional)
+
+If your agent can edit global rules, reply “Enable Agent Traffic Light globally.” You can also add the following text to the host's persistent instructions or an always-applied rule.
 
 ```text
 Apply the installed agent-traffic-light skill at the start of each task
