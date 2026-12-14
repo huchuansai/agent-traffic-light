@@ -53,7 +53,7 @@ Recognize the legacy `🧩` (v1.0.0) and `🔄` (v1.1.0) active prefixes as mana
 - Preserve a number already attached to the current conversation in this convention.
 - For a new managed conversation, use an explicit user-provided number when given. Otherwise inspect the available titles in the host's current task list and choose one above the highest managed number visible there. Include archived items only if that list exposes them. An empty list starts at `01`.
 - If a task list is unavailable, use conversation-local numbering starting at `01`, unless the user supplies a number. Describe this scope once. Do not claim global uniqueness, and do not create a shared counter or inspect private history to infer it.
-- Preserve the original title text exactly when it is available. If no title exists, derive one short title from the user's task. Keep that title on follow-ups unless the user requests a rename.
+- Preserve existing managed or user-specified title text exactly. For a newly managed conversation with no title—or only a host auto-generated initial title whose language differs from the user's prompt—derive one short title in the language of the user's prompt. Keep that title on follow-ups unless the user requests a rename.
 - Replace only a recognized traffic-light prefix: digits immediately followed by one of the configured status icons, inside one bracket pair. Preserve unrelated bracketed text in the title.
 
 Numbers identify managed conversations within the observable scope; they do not imply priority or sidebar sorting. Separate agents need not share a global sequence.
