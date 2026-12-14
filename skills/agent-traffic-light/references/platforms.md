@@ -8,7 +8,7 @@ If the Codex desktop session exposes `set_thread_title`, use it for the current 
 
 ## Antigravity
 
-Use a native conversation-title tool only when the session actually exposes one. Merely having Antigravity, an extension, or an `agy` command does not establish this capability. If unavailable, use a status line. Do not install an extension, enable debugging, inject UI code, or call internal annotation RPCs just to display this skill's status.
+If the session exposes Antigravity's built-in `conversations` skill (`product.v1.ConversationService` via `ANTIGRAVITY_LS_ADDRESS`, `ANTIGRAVITY_CSRF_TOKEN`, and `ANTIGRAVITY_CONVERSATION_ID`), treat it as the documented host interface for reading and updating the current conversation title (`annotations.title`), or use a native conversation-title tool if one is exposed directly. Merely having Antigravity, an extension, or an `agy` command without that documented interface or required session variables does not establish this capability. If unavailable or if the documented call fails, use a status line. Do not install an extension, enable debugging, inject UI code, or call undocumented internal RPCs just to display this skill's status.
 
 ## Cursor
 
