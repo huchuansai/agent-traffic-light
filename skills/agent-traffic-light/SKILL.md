@@ -39,7 +39,7 @@ Thinking and active intentionally share the yellow-circle marker `🟡`; complet
 ## Choose the display surface
 
 1. If a tool exposed in this session can rename the current conversation or task, use it. Establish the current target from the session or a supported read operation; never guess another conversation's ID.
-2. If the host has a documented, available session-title command, use that through its supported interface when permitted. A slash command that must be typed by the user is not an agent-callable tool.
+2. If the host has a documented, available session-title command or a bundled helper script under `scripts/` (such as `scripts/antigravity_title.py` for Antigravity), prefer calling it directly instead of re-reading host API docs or writing ad-hoc HTTP requests on every turn. A slash command that must be typed by the user is not an agent-callable tool.
 3. Otherwise show the formatted title as a short status line in the normal reply. Explain once that the host does not expose title updates here; continue the task without repeatedly asking for a rename capability.
 
 For host-specific guidance, read [platforms.md](references/platforms.md) only for the platform in use.

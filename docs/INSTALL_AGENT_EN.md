@@ -27,7 +27,7 @@ Do not run `npm install`, compile, or build this source repository to install a 
 
 ## 3. Without compatible Node.js
 
-The skill itself does not require Node.js. Download the official Release skill ZIP, or clone the user-specified repository and use `skills/agent-traffic-light/`. For hosts supporting folder installation, copy that folder's `SKILL.md`, `references/`, and `LICENSE` into the destination skill folder.
+The skill itself does not require Node.js. Download the official Release skill ZIP, or clone the user-specified repository and use `skills/agent-traffic-light/`. For hosts supporting folder installation, copy that folder's `SKILL.md`, `references/`, `scripts/` (when present), and `LICENSE` into the destination skill folder.
 
 Default user-scope destinations, subject to the host's configured overrides:
 
@@ -74,7 +74,7 @@ and at lifecycle boundaries, alongside task-specific skills.
 ```
 
 - **If you can edit global rules**, follow the snippet with “You can also reply ‘Enable Agent Traffic Light globally’ and I’ll set it up for you.” Only after explicit authorization, add this rule using the current host's supported method, preserve existing content, and verify the change.
-- **If the host updates titles through a documented built-in interface** (such as Antigravity's built-in `conversations` skill / `product.v1.ConversationService`), note that supported interface in the host's global rule as well, falling back to a status line only when the interface or required session variables are unavailable.
+- **If the host updates titles through a documented built-in interface** (such as Antigravity's `product.v1.ConversationService`), include the state mapping and bundled helper invocation (`python3 ~/.gemini/config/skills/agent-traffic-light/scripts/antigravity_title.py set <thinking|active|waiting|completed> "<short title>"`) directly in that host's global rule so routine turns do not need to re-read `agent-traffic-light/SKILL.md` or `conversations/SKILL.md`; fall back to a status line only when the helper reports `FALLBACK` or required session variables are unavailable, and read `SKILL.md` on demand only for advanced operations such as bulk renumbering.
 - **If setup is manual**, point to the verified settings location. If global rules are unavailable or support is uncertain, suggest pasting the instructions above into new conversations.
 - **For a project installation or a pending reload**, adapt the message to the actual scope and status. A global rule does not expand the installation scope. Skill loading and native title updates in future conversations depend on the host.
 

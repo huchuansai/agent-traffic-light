@@ -8,7 +8,26 @@ If the Codex desktop session exposes `set_thread_title`, use it for the current 
 
 ## Antigravity
 
-If the session exposes Antigravity's built-in `conversations` skill (`product.v1.ConversationService` via `ANTIGRAVITY_LS_ADDRESS`, `ANTIGRAVITY_CSRF_TOKEN`, and `ANTIGRAVITY_CONVERSATION_ID`), treat it as the documented host interface for reading and updating the current conversation title (`annotations.title`), or use a native conversation-title tool if one is exposed directly. Merely having Antigravity, an extension, or an `agy` command without that documented interface or required session variables does not establish this capability. If unavailable or if the documented call fails, use a status line. Do not install an extension, enable debugging, inject UI code, or call undocumented internal RPCs just to display this skill's status.
+If the session exposes Antigravity's built-in `conversations` interface (`product.v1.ConversationService` via `ANTIGRAVITY_LS_ADDRESS`, `ANTIGRAVITY_CSRF_TOKEN`, and `ANTIGRAVITY_CONVERSATION_ID`), treat it as the documented host interface for reading and updating the current conversation title (`annotations.title`), or use a native conversation-title tool if one is exposed directly.
+
+To avoid re-reading `SKILL.md` and `conversations/SKILL.md` or writing ad-hoc HTTP scripts on every turn, prefer calling the bundled zero-dependency helper script directly:
+
+```sh
+# Start/reopen a task (auto-numbers new conversations; preserves existing number & title)
+python3 ~/.gemini/config/skills/agent-traffic-light/scripts/antigravity_title.py set thinking "Short title in user language"
+
+# Switch lifecycle states on an existing managed conversation (no ListConversations call needed)
+python3 ~/.gemini/config/skills/agent-traffic-light/scripts/antigravity_title.py set waiting
+python3 ~/.gemini/config/skills/agent-traffic-light/scripts/antigravity_title.py set completed
+```
+
+The helper automatically:
+- skips `ListConversations` when the current conversation already has a managed `[NN<icon>]` prefix;
+- skips redundant `UpdateConversation` writes when the rendered title is unchanged (e.g. `thinking` → `active`);
+- preserves existing managed titles unless `--rename` is passed;
+- exits non-zero with `FALLBACK: ...` when session variables are missing or the local service call fails, so the agent can fall back cleanly to a status line.
+
+Merely having Antigravity, an extension, or an `agy` command without that documented interface or required session variables does not establish this capability. If unavailable or if the documented call fails, use a status line. Do not install an extension, enable debugging, inject UI code, or call undocumented internal RPCs just to display this skill's status.
 
 ## Cursor
 

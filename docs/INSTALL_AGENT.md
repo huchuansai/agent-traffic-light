@@ -27,7 +27,7 @@ npx skills add huchuansai/agent-traffic-light --skill agent-traffic-light -g -a 
 
 ## 三、没有兼容 Node.js 时
 
-技能使用不需要 Node.js。下载正式 Release 技能包，或克隆用户指定的仓库并取出 `skills/agent-traffic-light/`。对支持目录安装的宿主，复制该目录中的 `SKILL.md`、`references/`、`LICENSE` 到目标技能文件夹。
+技能使用不需要 Node.js。下载正式 Release 技能包，或克隆用户指定的仓库并取出 `skills/agent-traffic-light/`。对支持目录安装的宿主，复制该目录中的 `SKILL.md`、`references/`、`scripts/`（若存在）、`LICENSE` 到目标技能文件夹。
 
 下面是默认用户级位置；先尊重当前宿主实际配置的自定义目录：
 
@@ -74,7 +74,7 @@ npx skills add huchuansai/agent-traffic-light --skill agent-traffic-light -g -a 
 ```
 
 - **可以代写时**，在规则后补充「也可以直接回复『帮我全局启用』，我来为你配置。」仅在用户明确授权后，按当前宿主支持的方式添加这条规则，保留原有内容并核对写入结果。
-- **宿主需配合受支持的内置接口更新标题时**（如 Antigravity 的内置 `conversations` 技能 / `product.v1.ConversationService`），在对应全局规则中一并注明使用该官方接口，仅在接口或会话环境变量不可用时降级为状态行。
+- **宿主需配合受支持的内置接口更新标题时**（如 Antigravity 的 `product.v1.ConversationService`），在对应全局规则中直接写明状态映射与附带辅助脚本调用方式（`python3 ~/.gemini/config/skills/agent-traffic-light/scripts/antigravity_title.py set <thinking|active|waiting|completed> "<简短标题>"`），日常任务无需重复读取 `agent-traffic-light` 和 `conversations` 的 `SKILL.md`；仅在脚本返回 `FALLBACK`、环境变量缺失或接口调用失败时降级为状态行，仅在批量重编号或自定义配置等特殊场景按需查阅 `SKILL.md`。
 - **只能手动配置时**，说明已确认的设置入口。若宿主不支持全局规则或无法确认支持，建议在新会话中粘贴上面的指令。
 - **仅安装到项目或仍待加载时**，按实际范围和状态调整提示。全局规则不会扩大技能的安装范围。新会话能否加载技能、更新原生标题，取决于宿主能力。
 
