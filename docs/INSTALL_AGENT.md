@@ -75,6 +75,7 @@ npx skills add huchuansai/agent-traffic-light --skill agent-traffic-light -g -a 
 
 - **可以代写时**，在规则后补充「也可以直接回复『帮我全局启用』，我来为你配置。」仅在用户明确授权后，按当前宿主支持的方式添加这条规则，保留原有内容并核对写入结果。
 - **宿主需配合受支持的内置接口更新标题时**（如 Antigravity 的 `product.v1.ConversationService`），在对应全局规则中直接写明状态映射与附带辅助脚本调用方式（`python3 ~/.gemini/config/skills/agent-traffic-light/scripts/antigravity_title.py set <thinking|active|waiting|completed> "<简短标题>"`），日常任务无需重复读取 `agent-traffic-light` 和 `conversations` 的 `SKILL.md`；仅在脚本返回 `FALLBACK`、环境变量缺失或接口调用失败时降级为状态行，仅在批量重编号或自定义配置等特殊场景按需查阅 `SKILL.md`。
+- **宿主已直接暴露原生标题工具时**（如 Codex 的 `set_thread_title`），同样建议在全局规则（如 `~/.codex/AGENTS.md`）中内嵌精简状态映射（`🟡`/`🔴`/`✅`）、保留原编号/正文约定以及“`thinking`→`active` 渲染标题未变时跳过重复写入”，让日常任务免于反复读取 `SKILL.md`，仅在批量重编号或自定义配置时按需查阅。
 - **只能手动配置时**，说明已确认的设置入口。若宿主不支持全局规则或无法确认支持，建议在新会话中粘贴上面的指令。
 - **仅安装到项目或仍待加载时**，按实际范围和状态调整提示。全局规则不会扩大技能的安装范围。新会话能否加载技能、更新原生标题，取决于宿主能力。
 

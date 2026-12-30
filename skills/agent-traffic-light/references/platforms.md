@@ -6,6 +6,8 @@ The portable contract is the same on every host: lifecycle rules work as instruc
 
 If the Codex desktop session exposes `set_thread_title`, use it for the current thread; a thread-list operation may supply the numbering scope. Some sessions namespace these tools. Discover the actual tool and schema before calling it. Do not require the Codex desktop connector in Codex CLI or in another host. Without a title operation, use a status line.
 
+To cut per-turn overhead on Codex, inline the compact state mapping (`🟡` thinking/active, `🔴` waiting, `✅` completed), preserve-number/title rule, and "skip `set_thread_title` when `thinking` → `active` keeps the same `🟡` title" directly in `~/.codex/AGENTS.md` so routine turns do not re-read `SKILL.md` (read `SKILL.md` on demand only for advanced operations such as bulk renumbering).
+
 ## Antigravity
 
 If the session exposes Antigravity's built-in `conversations` interface (`product.v1.ConversationService` via `ANTIGRAVITY_LS_ADDRESS`, `ANTIGRAVITY_CSRF_TOKEN`, and `ANTIGRAVITY_CONVERSATION_ID`), treat it as the documented host interface for reading and updating the current conversation title (`annotations.title`), or use a native conversation-title tool if one is exposed directly.
